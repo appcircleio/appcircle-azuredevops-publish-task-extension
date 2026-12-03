@@ -29,7 +29,7 @@ The task has two independent switches (`upload` and `publish`) that both default
 - **Release candidate:** when both `upload` and `publish` are enabled, the freshly uploaded version is automatically marked as the release candidate before it is published. In publish-only mode, the profile's existing release candidate is published.
 - **Progress:** while publishing, the task polls the publish status and prints step-by-step progress (with status icons) until the flow succeeds or fails.
 
-> **Manual-approval steps:** if the profile's publish flow contains a manual step (e.g. "Get Approval via Email"), the flow waits for that action and the task keeps polling until it completes or the poll times out. For CI use, prefer publish flows without manual gates.
+> **Manual-approval steps:** if the profile's publish flow contains a manual step (e.g. "Get Approval via Email"), the flow waits for that action and the task keeps polling until it completes or the poll times out. For fully automated CI runs, use a publish flow without manual steps, unless your release policy requires an approval.
 
 ## How to use Appcircle Publish Extension
 
