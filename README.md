@@ -1,4 +1,4 @@
-## Appcircle Publish
+## Appcircle Publish to Stores
 
 Upload an application binary to an Appcircle **Publish** profile and/or trigger its publish flow (app store publishing) directly from your Azure DevOps pipeline.
 
@@ -31,7 +31,7 @@ The task has two independent switches (`upload` and `publish`) that both default
 
 > **Manual-approval steps:** if the profile's publish flow contains a manual step (e.g. "Get Approval via Email"), the flow waits for that action and the task keeps polling until it completes or the poll times out. For fully automated CI runs, use a publish flow without manual steps, unless your release policy requires an approval.
 
-## How to use Appcircle Publish Extension
+## How to use Appcircle Publish to Stores Extension
 
 **Upload only:**
 

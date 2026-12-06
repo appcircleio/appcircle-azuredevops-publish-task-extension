@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
   "id": "0b19e28b-29e8-4f98-9095-b020025f1ea9",
   "name": "AppcirclePublish",
-  "friendlyName": "Appcircle Publish",
+  "friendlyName": "Appcircle Publish to Stores",
   "description": "Upload a binary to an Appcircle Publish profile and/or trigger its publish flow.",
   "helpMarkDown": "",
   "category": "Utility",
@@ -16,7 +16,7 @@
     "Build",
     "Release"
   ],
-  "instanceNameFormat": "Appcircle Publish",
+  "instanceNameFormat": "Appcircle Publish to Stores",
   "inputs": [
     {
       "name": "personalAPIToken",
