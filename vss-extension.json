@@ -8,16 +8,21 @@
     }
   ],
   "tags": [
-    "app store",
-    "google play",
-    "Beta Distribution",
+    "App Store",
+    "App Store Connect",
+    "TestFlight",
+    "Google Play",
     "Mobile",
     "iOS",
     "Android",
     "IPA",
-    "APK/AAB"
+    "APK",
+    "AAB",
+    "CI/CD",
+    "Continuous Delivery",
+    "Release Automation"
   ],
-  "description": "Upload a binary to an Appcircle Publish profile and/or trigger its publish flow.",
+  "description": "Upload iOS and Android builds from your CI/CD pipeline to Appcircle Publish to Stores and publish them to the App Store, TestFlight, Google Play, Huawei AppGallery and Microsoft Intune.",
   "categories": [
     "Azure Pipelines"
   ],
