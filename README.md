@@ -1,4 +1,4 @@
-## Appcircle Publish
+## Appcircle Publish to Stores
 
 Upload an application binary to an Appcircle **Publish** profile and/or trigger its publish flow (app store publishing) directly from your Azure DevOps pipeline.
 
@@ -29,9 +29,9 @@ The task has two independent switches (`upload` and `publish`) that both default
 - **Release candidate:** when both `upload` and `publish` are enabled, the freshly uploaded version is automatically marked as the release candidate before it is published. In publish-only mode, the profile's existing release candidate is published.
 - **Progress:** while publishing, the task polls the publish status and prints step-by-step progress (with status icons) until the flow succeeds or fails.
 
-> **Manual-approval steps:** if the profile's publish flow contains a manual step (e.g. "Get Approval via Email"), the flow waits for that action and the task keeps polling until it completes or the poll times out. For CI use, prefer publish flows without manual gates.
+> **Manual-approval steps:** if the profile's publish flow contains a manual step (e.g. "Get Approval via Email"), the flow waits for that action and the task keeps polling until it completes or the poll times out. For fully automated CI runs, use a publish flow without manual steps, unless your release policy requires an approval.
 
-## How to use Appcircle Publish Extension
+## How to use Appcircle Publish to Stores Extension
 
 **Upload only:**
 
@@ -80,6 +80,7 @@ The task has two independent switches (`upload` and `publish`) that both default
 - `appPath`: Path to the application file. Required when `upload` is enabled. For iOS use a `.ipa` file; for Android use a `.apk` or `.aab` file.
 - `authEndpoint` (optional): Authentication endpoint URL for self-hosted Appcircle installations. Defaults to `https://auth.appcircle.io`.
 - `apiEndpoint` (optional): API endpoint URL for self-hosted Appcircle installations. Defaults to `https://api.appcircle.io`.
+- Set `authEndpoint` and `apiEndpoint` together. If you set only one of them, the task stops before it sends a request, so a self-hosted token never goes to the Appcircle cloud.
 - `subOrganizationName` (optional): Sub-organization name for the publish profile. Leave empty to use the root organization. Use this when your Personal API Token belongs to the root organization but the target publish profile lives in a sub-organization.
 
 > **Self-signed or private CA certificates:** If your self-hosted Appcircle server uses a self-signed certificate (or one issued by a private/internal CA), requests will fail certificate validation. The task does not disable TLS verification. Trust the server's CA on the build agent: set the `NODE_EXTRA_CA_CERTS` environment variable to a PEM file containing the CA certificate, or add the CA to the system certificate store.
